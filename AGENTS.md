@@ -68,7 +68,8 @@ relevant one before changing a feature it covers. Flow: propose → apply → ar
   pick up at the first `- [ ]`.
 - Completed changes have not been archived yet, so `openspec/specs/` and
   `openspec/changes/archive/` don't exist. Treat the change folders as history, not as current spec.
-- `openspec/config.yaml` has no project `context:` or `rules:` yet.
+- `openspec/config.yaml` points artifact authors at this file and makes every `tasks.md` end with
+  a test task and a Docs task that applies the checklist below.
 - Changes with open tasks: `add-pr-agent` (repo secret + test PR) and `ai-observability-safety`
   (verify `AI_SESSION_METRICS` in Grafana).
 
