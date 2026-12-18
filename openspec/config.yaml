@@ -1,20 +1,18 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+# Shown to the AI when it writes any artifact. Project facts live in AGENTS.md;
+# keep this short and point there rather than duplicating it.
+context: |
+  Read AGENTS.md at the repo root first: it describes the project, where decisions
+  live, the commands (some are paid, slow or place real broker orders), the
+  invariants, and the doc-update checklist. The repo is public, so artifacts must
+  not contain secrets, account IDs or personal details.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  tasks:
+    - >-
+      End the task list with a "Docs" group containing a task to apply the
+      doc-update checklist in AGENTS.md ("After every code change"), naming
+      which documents this change affects, AGENTS.md itself included when
+      commands, paths, conventions or workflow change.
+    - Include a task to run `npm test` in trident/impl/nodejs before the Docs group.
