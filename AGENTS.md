@@ -1,7 +1,8 @@
 # AGENTS.md — Quantum Sage / Trident
 
 Instructions for any AI coding assistant working in this repo (Claude Code, Codex, Cursor,
-Copilot, Gemini CLI). Tool-specific files (`CLAUDE.md`) import this one. Edit rules here, not there.
+Copilot, Gemini CLI). Codex, Cursor and Copilot read this file directly. `CLAUDE.md` and `GEMINI.md`
+import it with `@AGENTS.md`. Edit rules here, not there.
 
 **This repository is public.** Everything you commit, including this file, is world-readable.
 
@@ -68,8 +69,13 @@ relevant one before changing a feature it covers. Flow: propose → apply → ar
   pick up at the first `- [ ]`.
 - Completed changes have not been archived yet, so `openspec/specs/` and
   `openspec/changes/archive/` don't exist. Treat the change folders as history, not as current spec.
-- `openspec/config.yaml` points artifact authors at this file and makes every `tasks.md` end with
-  a test task and a Docs task that applies the checklist below.
+- `openspec/config.yaml` points artifact authors at this file, keeps secrets and personal details out
+  of artifacts, and makes every `tasks.md` end with a test task and a Docs task that applies the
+  checklist below.
+- The `/opsx:*` slash commands are generated per tool. Only Claude Code's (`.claude/commands/opsx/`,
+  `.claude/skills/openspec-*`) are committed. For another tool, run `openspec init --tools <tool>`
+  (e.g. `codex`, `cursor`, `gemini`, `github-copilot`) from the repo root. It leaves
+  `config.yaml` alone, and the folders it creates are gitignored.
 - Changes with open tasks: `add-pr-agent` (repo secret + test PR) and `ai-observability-safety`
   (verify `AI_SESSION_METRICS` in Grafana).
 
@@ -127,7 +133,7 @@ After every code change:
    - **Mental notes:** something non-obvious, such as an invariant, a workaround or a hidden constraint.
    - **Analyst guide** (`trident/docs/PHASE_1_ANALYST_GUIDE.md`): anything the analyst sees or does, such as form fields, tooltips, workflow or submission.
    - **FAQ:** a question likely to recur, or an existing answer the change invalidates.
-   - **This file:** a moved or renamed file it links to, or a changed command or rule.
+   - **This file:** a moved or renamed file it links to, or a changed command, env var, convention, workflow or rule.
 
 ## Git workflow
 
