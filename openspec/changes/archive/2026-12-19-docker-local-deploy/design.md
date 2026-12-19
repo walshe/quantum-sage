@@ -17,7 +17,7 @@ Source code and compiled output live inside the image. Data directories are bind
 - Data (config, env, setups, logs) persists across restarts and image rebuilds
 - Dashboard accessible at `http://localhost:3000` as before
 - Image is lean and builds in reasonable time on a Mac
-- Emmett can ship an updated image and FB just pulls and restarts
+- The maintainer can ship an updated image and FB just pulls and restarts
 
 **Non-Goals:**
 - Remote/cloud deployment — this is local-only for now

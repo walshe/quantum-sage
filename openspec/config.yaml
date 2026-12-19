@@ -9,10 +9,18 @@ context: |
   not contain secrets, account IDs or personal details.
 
 rules:
+  proposal:
+    - &privacy Never include personal details (names, emails), secrets (keys, tokens, account IDs, real balances) or names of private repos; the repo is public.
+  specs:
+    - *privacy
+  design:
+    - *privacy
   tasks:
     - >-
       End the task list with a "Docs" group containing a task to apply the
       doc-update checklist in AGENTS.md ("After every code change"), naming
-      which documents this change affects, AGENTS.md itself included when
-      commands, paths, conventions or workflow change.
+      which documents this change affects. Include a task to update AGENTS.md
+      whenever a command, env var, convention or workflow changes (or a path
+      it links to moves).
     - Include a task to run `npm test` in trident/impl/nodejs before the Docs group.
+    - *privacy

@@ -31,3 +31,11 @@ coverage/
 
 # Local Claude Code settings (never commit — contains user permissions, secrets)
 .claude/settings.local.json
+
+# OpenSpec slash commands generated per tool by `openspec init --tools <tool>`
+# (Claude Code's under .claude/ are committed; .github/workflows stays tracked)
+.codex/
+.cursor/
+.gemini/
+.github/prompts/
+.github/skills/
