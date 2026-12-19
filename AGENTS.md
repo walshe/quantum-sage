@@ -67,8 +67,11 @@ relevant one before changing a feature it covers. Flow: propose → apply → ar
 
 - `openspec list` shows changes and task progress. To resume a change, open its `tasks.md` and
   pick up at the first `- [ ]`.
-- Completed changes have not been archived yet, so `openspec/specs/` and
-  `openspec/changes/archive/` don't exist. Treat the change folders as history, not as current spec.
+- `openspec/specs/` holds the current spec for each capability. Finished changes live in
+  `openspec/changes/archive/<date>-<name>/`. Archive a change once it ships (`openspec archive <name>`).
+- Some behaviour predates OpenSpec and has no baseline spec: AI signal extraction, AI DVS extraction
+  and the DVS gate. Their changes were archived without merging the delta, so the archived folders
+  (`fix-ai-extraction-dvs-prior`, `opening-bell-dvs-unblock`) are the only record.
 - `openspec/config.yaml` points artifact authors at this file, keeps secrets and personal details out
   of artifacts, and makes every `tasks.md` end with a test task and a Docs task that applies the
   checklist below.
